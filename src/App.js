@@ -1,10 +1,14 @@
-import React from 'react';
-
-import Login from './Auth/Login';
+import { BrowserRouter } from 'react-router-dom';
+import AppRouter from './routes/AppRouter';
 
 function App() {
+
     return (
-        <Login />
+
+        <BrowserRouter>
+            <AppRouter />
+        </BrowserRouter>
+
     );
 }
 

@@ -1,7 +1,7 @@
-
 import React, { useState } from 'react';
-import axios from 'axios';
 import './Login.css';
+import api from '../api/axiosConfig';
+import { Link, useNavigate } from 'react-router-dom';
 
 function Login() {
 
@@ -9,6 +9,8 @@ function Login() {
     const [password, setPassword] = useState("");
     const [errors, setErrors] = useState({});
     const [apiError, setApiError] = useState("");
+    const navigate = useNavigate();
+
 
     // Form validation
     const validateForm = () => {
@@ -28,6 +30,15 @@ function Login() {
         return Object.keys(newErrors).length === 0;
     };
 
+    const getRoleFromToken = (token) => {
+
+        const payload = token.split('.')[1];
+
+        const decodedPayload = JSON.parse(atob(payload.replace(/-/g, '+').replace(/_/g, '/')));
+
+        return decodedPayload.permissions;
+    };
+
     // Handle login
     const handleLogin = async (e) => {
 
@@ -40,17 +51,22 @@ function Login() {
         }
 
         try {
-
-            const response = await axios.post(
-                'http://localhost:8080/auth/login',
+        
+            const response = await api.post(
+                '/auth/login',
                 {
                     username: username,
                     password: password
                 }
             );
 
-            console.log("Login successful");
-            console.log(response.data);
+            const token = response.data.data.token;
+            const role = getRoleFromToken(token);
+
+            localStorage.setItem("token", token);
+            localStorage.setItem("role", role);
+
+            navigate("/dashboard");
 
         } catch (error) {
 
@@ -71,10 +87,8 @@ function Login() {
 
                 {/* Header */}
                 <div className="login-header">
-                    <div className="book-icon">📚</div>
-
                     <h1>Library Management System</h1>
-                    <p>Read • Learn • Grow</p>
+                    <p>Read   Learn   Grow</p>
                 </div>
 
                 {/* Welcome Section */}
@@ -97,7 +111,7 @@ function Login() {
                             value={username}
                             onChange={(e) => {
                                 setUsername(e.target.value);
-                                setErrors({...errors, username: ""});
+                                setErrors({ ...errors, username: "" });
                             }}
                         />
 
@@ -120,7 +134,7 @@ function Login() {
                             value={password}
                             onChange={(e) => {
                                 setPassword(e.target.value);
-                                setErrors({...errors, password: ""});
+                                setErrors({ ...errors, password: "" });
                             }}
                         />
 
@@ -148,7 +162,7 @@ function Login() {
 
                 {/* Register Section */}
                 <div className="register-section">
-                    New user? <a href="#register">Register here</a>
+                    New user? <Link to="/register">Register here</Link>
                 </div>
 
             </div>

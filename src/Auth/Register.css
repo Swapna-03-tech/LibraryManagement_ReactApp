@@ -1,0 +1,98 @@
+.register-container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f4f7fc;
+    padding: 30px 20px;
+    font-family: Arial, sans-serif;
+}
+
+.register-card {
+    width: 100%;
+    max-width: 550px;
+    background-color: white;
+    padding: 35px 40px;
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(20, 45, 78, 0.12);
+}
+
+.register-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.register-header h1 {
+    color: #142d4e;
+    font-size: 25px;
+    margin-bottom: 10px;
+}
+
+.register-header p {
+    color: #64748b;
+    font-size: 16px;
+}
+
+.register-input {
+    margin-bottom: 20px;
+}
+
+.register-input label {
+    display: block;
+    color: #142d4e;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.register-input input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 15px;
+    outline: none;
+    box-sizing: border-box;
+    transition: 0.3s;
+}
+
+.register-input input:focus {
+    border-color: #315b7d;
+    box-shadow: 0 0 5px rgba(49, 91, 125, 0.2);
+}
+
+.register-button {
+    width: 100%;
+    padding: 14px;
+    background-color: #142d4e;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.register-button:hover {
+    background-color: #315b7d;
+}
+
+.register-card p {
+    text-align: center;
+    font-size: 14px;
+}
+
+.error-message {
+    color: red;
+    margin-top: 5px;
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 25px 20px;
+    }
+
+    .register-header h1 {
+        font-size: 21px;
+    }
+}
