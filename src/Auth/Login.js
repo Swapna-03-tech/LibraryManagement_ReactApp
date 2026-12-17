@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import './Login.css';
 import api from '../api/axiosConfig';
 import { Link, useNavigate } from 'react-router-dom';
+import { loginAPI } from '../service/authService';
+
 
 function Login() {
 
@@ -41,9 +43,7 @@ function Login() {
 
     // Handle login
     const handleLogin = async (e) => {
-
         e.preventDefault();
-
         setApiError("");
 
         if (!validateForm()) {
@@ -51,16 +51,13 @@ function Login() {
         }
 
         try {
-        
-            const response = await api.post(
-                '/auth/login',
-                {
-                    username: username,
-                    password: password
-                }
-            );
+            const response = await loginAPI({
+                username: username.trim(),
+                password: password
+            });
 
-            const token = response.data.data.token;
+            
+            const token = response.data.token;
             const role = getRoleFromToken(token);
 
             localStorage.setItem("token", token);

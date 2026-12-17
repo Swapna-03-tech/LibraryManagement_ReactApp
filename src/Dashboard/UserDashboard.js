@@ -9,7 +9,7 @@ function UserDashboard() {
 
     // Handle Logout
     const handleLogout = async () => {
-
+ 
         const token = localStorage.getItem("token");
 
         try {
@@ -25,7 +25,7 @@ function UserDashboard() {
             localStorage.removeItem("token");
             localStorage.removeItem("role");
 
-            navigate("/login", { replace: true });
+            navigate("/login");
         }
     };
 

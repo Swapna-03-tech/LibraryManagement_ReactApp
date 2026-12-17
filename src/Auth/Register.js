@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import api from '../api/axiosConfig';
 import './Register.css';
 import { useNavigate } from 'react-router-dom';
+import { registerAPI } from '../service/authService';
 
 function Register() {
 
@@ -85,7 +86,7 @@ function Register() {
 
         try {
 
-            const response = await api.post('/auth/register', userData);
+            const response = await registerAPI(userData);
 
             setApiMessage(
                 response.data.message || "Registration successful!"
