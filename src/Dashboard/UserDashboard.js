@@ -3,31 +3,28 @@ import './UserDashboard.css';
 import { useNavigate } from 'react-router-dom';
 import api from '../api/axiosConfig';
 
+import { logout } from '../redux/slices/authSlice';
+import { useDispatch } from 'react-redux'; 
+
 function UserDashboard() {
 
     const navigate = useNavigate();
+    const dispatch = useDispatch();
 
     // Handle Logout
     const handleLogout = async () => {
- 
-        const token = localStorage.getItem("token");
 
-        try {
+    try {
+        await api.post('/auth/logout');
 
-            await api.post('/auth/logout');
+    } catch (error) {
+        console.error("Logout API error:", error);
 
-        } catch (error) {
-
-            console.error("Logout API error:", error);
-
-        } finally {
-
-            localStorage.removeItem("token");
-            localStorage.removeItem("role");
-
-            navigate("/login");
-        }
-    };
+    } finally {
+        dispatch(logout());
+        navigate("/login", { replace: true });
+    }
+};
 
     return (
         <div className="dashboard-container">

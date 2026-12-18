@@ -4,6 +4,9 @@ import api from '../api/axiosConfig';
 import { Link, useNavigate } from 'react-router-dom';
 import { loginAPI } from '../service/authService';
 
+import { useDispatch } from 'react-redux';
+import { login } from '../redux/slices/authSlice';
+
 
 function Login() {
 
@@ -13,6 +16,7 @@ function Login() {
     const [apiError, setApiError] = useState("");
     const navigate = useNavigate();
 
+    const dispatch = useDispatch();
 
     // Form validation
     const validateForm = () => {
@@ -51,21 +55,27 @@ function Login() {
         }
 
         try {
+
             const response = await loginAPI({
                 username: username.trim(),
                 password: password
             });
 
-            
             const token = response.data.token;
             const role = getRoleFromToken(token);
 
-            localStorage.setItem("token", token);
-            localStorage.setItem("role", role);
+            dispatch(login({
+                ...response.data,
+                token: token,
+                role: role
+            }));
 
             navigate("/dashboard");
+        }
 
-        } catch (error) {
+
+
+        catch (error) {
 
             if (error.response) {
                 setApiError(
@@ -141,6 +151,9 @@ function Login() {
                             </p>
                         )}
 
+                    </div>
+                    <div className="forgot-password-link">
+                        <Link to="/forgot-password">Forgot Password?</Link>
                     </div>
 
                     {/* API Error */}
