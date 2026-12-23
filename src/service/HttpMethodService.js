@@ -20,3 +20,4 @@ export const deleteMethod = async (url) => {
     return response.data;
 };
 
+

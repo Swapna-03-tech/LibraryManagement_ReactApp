@@ -172,38 +172,39 @@
     margin: 0;
 }
 
-/* Recent Books */
-.recent-books {
-    background-color: white;
-    padding: 25px;
-    border-radius: 12px;
-}
 
-.section-heading {
+.sidebar-link {
     display: flex;
-    justify-content: space-between;
     align-items: center;
-}
-
-.section-heading h2 {
-    color: #142d4e;
-}
-
-.section-heading a {
-    color: #315b7d;
+    justify-content: space-between;
+    padding: 12px 15px;
+    cursor: pointer;
+    color: white;
     text-decoration: none;
-    font-weight: 600;
 }
 
-.empty-books {
-    text-align: center;
-    padding: 40px 10px;
-    color: #64748b;
+.sidebar-link:hover {
+    background-color: #34495e;
 }
 
-.empty-books span {
-    font-size: 40px;
+.sidebar-submenu {
+    padding-left: 35px;
+    display: flex;
+    flex-direction: column;
 }
+
+.sidebar-submenu a {
+    padding: 10px;
+    color: #bdc3c7;
+    text-decoration: none;
+}
+
+.sidebar-submenu a:hover {
+    color: white;
+    background-color: #34495e;
+}
+
+
 
 /* Responsive */
 @media (max-width: 900px) {

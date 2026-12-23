@@ -58,7 +58,7 @@ function ResetPassword() {
         if (!resetData.confirmPassword) {
             newErrors.confirmPassword = "Confirm password is required";
         } else if (resetData.newPassword !== resetData.confirmPassword) {
-            newErrors.confirmPassword = "Passwords do not match";
+            newErrors.confirmPassword = "Passwords did not match";
         }
 
         setErrors(newErrors);

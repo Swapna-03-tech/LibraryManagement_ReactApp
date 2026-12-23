@@ -1,30 +1,35 @@
 import React from 'react';
 import './UserDashboard.css';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import api from '../api/axiosConfig';
 
 import { logout } from '../redux/slices/authSlice';
-import { useDispatch } from 'react-redux'; 
+import { useDispatch } from 'react-redux';
+import { useState } from 'react';
 
 function UserDashboard() {
 
     const navigate = useNavigate();
     const dispatch = useDispatch();
 
+    const [showLookup, setShowLookup] = useState(false);
+    const [showBookSection, setShowBookSection] = useState(false);
+    const [showBooks, setShowBooks] = useState(false);
+
     // Handle Logout
     const handleLogout = async () => {
 
-    try {
-        await api.post('/auth/logout');
+        try {
+            await api.post('/auth/logout');
 
-    } catch (error) {
-        console.error("Logout API error:", error);
+        } catch (error) {
+            console.error("Logout API error:", error);
 
-    } finally {
-        dispatch(logout());
-        navigate("/login", { replace: true });
-    }
-};
+        } finally {
+            dispatch(logout());
+            navigate("/login", { replace: true });
+        }
+    };
 
     return (
         <div className="dashboard-container">
@@ -43,24 +48,66 @@ function UserDashboard() {
                         <span>🏠</span> Dashboard
                     </a>
 
-                    <a href="#books">
-                        <span>📖</span> Browse Books
-                    </a>
+                    <div
+                        className="sidebar-link"
+                        onClick={() => setShowLookup(!showLookup)}>
+                    
+                        <span>📖</span>
+                        <span>Look-up Data</span>
+                        <span>{showLookup ? "▲" : "▼"}</span>
+                    </div>
 
-                    <a href="#borrowed">
-                        <span>📚</span> My Borrowed Books
-                    </a>
+                    {showLookup && (
+                        <div className="sidebar-submenu">
 
-                    <a href="#profile">
-                        <span>👤</span> My Profile
-                    </a>
+                            {/* Book Section */}
+                            <div
+                                className="sidebar-link"
+                                onClick={() => setShowBookSection(!showBookSection)}>
+                            
+                                <span>📚</span>
+                                <span>Book-section</span>
+                                <span>{showBookSection ? "▲" : "▼"}</span>
+                            </div>
+
+                            {showBookSection && (
+                                <div className="sidebar-submenu nested-submenu">
+
+                                    {/* Books */}
+                                    <div
+                                        className="sidebar-link"
+                                        onClick={() => setShowBooks(!showBooks)}>
+                                    
+                                        <span>📕</span>
+                                        <span>Books</span>
+                                        <span>{showBooks ? "▲" : "▼"}</span>
+                                    </div>
+
+                                    {showBooks && (
+                                        <div className="sidebar-submenu nested-submenu">
+                                            <Link to="/book/get-all">Get All Books</Link>
+                                            <Link to="/book/add">Add Book</Link>
+                                            <a href="#update-book">Update Book</a>
+                                            <a href="#delete-book">Delete Book</a>
+                                        </div>
+                                    )}
+
+                                    <a href="#category">Category</a>
+                                    <a href="#author">Author</a>
+
+                                </div>
+                            )}
+
+
+                        </div>
+                    )}
 
                 </nav>
 
                 <button
                     className="logout-button"
-                    onClick={handleLogout}
-                    >
+                    onClick={handleLogout}>
+
                     <span>🚪</span> Logout
                 </button>
 
@@ -133,7 +180,7 @@ function UserDashboard() {
 
             </main>
 
-        </div>
+        </div >
     );
 }
 

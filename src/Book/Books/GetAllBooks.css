@@ -1,0 +1,153 @@
+.books-container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.books-container h2 {
+    text-align: center;
+    color: #2c3e50;
+    font-size: 26px;
+    margin-bottom: 25px;
+}
+
+/* Search and filter section */
+.book-search-section {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.book-search-section input,
+.book-search-section select,
+.books-container > select {
+    padding: 11px 12px;
+    border: 1px solid #dcdfe3;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.book-search-section input {
+    flex: 1;
+}
+
+.book-search-section input:focus,
+.book-search-section select:focus,
+.books-container > select:focus {
+    border-color: #3498db;
+    box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.12);
+}
+
+/* Books table */
+.books-container table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.books-container th {
+    background: #2c3e50;
+    color: #ffffff;
+    padding: 13px 10px;
+    text-align: center;
+    white-space: nowrap;
+}
+
+.books-container td {
+    padding: 12px 10px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: center;
+    color: #34495e;
+}
+
+.books-container tbody tr:hover {
+    background: #f5f8fa;
+}
+
+/* Edit button */
+.books-container td button {
+    padding: 7px 15px;
+    background: #3498db;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    transition: background 0.2s;
+}
+
+.books-container td button:hover {
+    background: #217dbb;
+}
+ 
+/* Pagination */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin-top: 25px;
+}
+
+.pagination button {
+    padding: 9px 18px;
+    background: #2c3e50;
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.pagination button:hover:not(:disabled) {
+    background: #34495e;
+}
+
+.pagination button:disabled {
+    background: #bdc3c7;
+    cursor: not-allowed;
+}
+
+.pagination span {
+    color: #34495e;
+    font-weight: 600;
+}
+
+/* Loading and error messages */
+.books-container p {
+    text-align: center;
+    margin: 15px 0;
+}
+
+.books-container p {
+    color: #34495e;
+}
+
+@media (max-width: 900px) {
+    .books-container {
+        margin: 15px;
+        padding: 15px;
+        overflow-x: auto;
+    }
+
+    .books-container table {
+        min-width: 950px;
+    }
+}
+
+@media (max-width: 600px) {
+    .book-search-section {
+        flex-direction: column;
+    }
+
+    .pagination {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+}
