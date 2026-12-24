@@ -85,6 +85,16 @@
 .books-container td button:hover {
     background: #217dbb;
 }
+
+.books-container th.sortable-column {
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s;
+}
+
+.books-container th.sortable-column:hover {
+    background: #34495e;
+}
  
 /* Pagination */
 .pagination {

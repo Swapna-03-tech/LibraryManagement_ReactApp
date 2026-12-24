@@ -87,8 +87,7 @@ function UserDashboard() {
                                         <div className="sidebar-submenu nested-submenu">
                                             <Link to="/book/get-all">Get All Books</Link>
                                             <Link to="/book/add">Add Book</Link>
-                                            <a href="#update-book">Update Book</a>
-                                            <a href="#delete-book">Delete Book</a>
+                                        
                                         </div>
                                     )}
 

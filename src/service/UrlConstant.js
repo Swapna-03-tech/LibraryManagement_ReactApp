@@ -12,6 +12,8 @@ export const ADD_BOOK_URL = "/book/add";
 
 export const UPDATE_BOOK_URL = "/book/update";
 
+export const ADD_CATEGORY_URL = "/book/category/add";
+
 
 
 

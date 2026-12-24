@@ -14,7 +14,22 @@ function GetAllBooks() {
     const [page, setPage] = useState(0);
     const [size, setSize] = useState(10);
     const [totalPage, setTotalPage] = useState(0);
+    const [sortBy, setSortBy] = useState('createdDate');
+    const [sortDirection, setSortDirection] = useState('DESC');
     const navigate = useNavigate();
+
+
+    const handleSort = (column) => {
+
+    if (sortBy === column) {
+        setSortDirection(sortDirection === 'ASC' ? 'DESC' : 'ASC');
+    } else {
+        setSortBy(column);
+        setSortDirection('ASC');
+    }
+
+    setPage(0);
+};
 
     const fetchBooks = async () => {
         try {
@@ -26,8 +41,8 @@ function GetAllBooks() {
             params.append('filterKey', filterKey);
             params.append('page', page);
             params.append('size', size);
-            params.append('sortBy', 'createdDate');
-            params.append('sortDirection', 'DESC');
+            params.append('sortBy', sortBy);
+            params.append('sortDirection', sortDirection);
 
             if (isActive !== '') {
                 params.append('isActive', isActive);
@@ -50,7 +65,7 @@ function GetAllBooks() {
 
     useEffect(() => {
         fetchBooks();
-    }, [filterKey, isActive, page, size]);
+    }, [filterKey, isActive, page, size, sortBy, sortDirection]);
 
     return (
         <div className="books-container">
@@ -103,19 +118,39 @@ function GetAllBooks() {
             {!loading && !error && (
                 <table>
                     <thead>
-                        <tr>
-                            <th>ID</th>
-                            <th>Book Name</th>
-                            <th>Author</th>
-                            <th>ISBN</th>
-                            <th>Category</th>
-                            <th>Total Copies</th>
-                            <th>Available Copies</th>
-                            <th>Self No.</th>
-                            <th>Active</th>
-                            <th>Action</th>
-                        </tr>
-                    </thead>
+    <tr>
+        <th className="sortable-column" onClick={() => handleSort('id')}>
+            ID
+            {sortBy === 'id' && (sortDirection === 'ASC' ? ' ▲' : ' ▼')}
+        </th>
+
+        <th className="sortable-column" onClick={() => handleSort('bookName')}>
+            Book Name
+            {sortBy === 'bookName' && (sortDirection === 'ASC' ? ' ▲' : ' ▼')}
+        </th>
+
+        <th className="sortable-column" onClick={() => handleSort('author')}>
+            Author
+            {sortBy === 'author' && (sortDirection === 'ASC' ? ' ▲' : ' ▼')}
+        </th>
+
+        <th className="sortable-column" onClick={() => handleSort('isbn')}>
+            ISBN
+            {sortBy === 'isbn' && (sortDirection === 'ASC' ? ' ▲' : ' ▼')}
+        </th>
+
+        <th className="sortable-column" onClick={() => handleSort('category.categoryName')}>
+            Category
+            {sortBy === 'category.categoryName' && (sortDirection === 'ASC' ? ' ▲' : ' ▼')}
+        </th>
+
+        <th>Total Copies</th>
+        <th>Available Copies</th>
+        <th>Self No.</th>
+        <th>Active</th>
+        <th>Action</th>
+    </tr>
+</thead>
 
                     <tbody>
                         {books.length > 0 ? (
